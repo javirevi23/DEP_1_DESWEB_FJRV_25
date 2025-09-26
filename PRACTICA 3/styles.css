@@ -1,0 +1,552 @@
+/* ========================================
+   RESET Y CONFIGURACIÓN GLOBAL
+   ======================================== */
+
+/* Reset básico para eliminar márgenes y paddings por defecto */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Incluye padding y border en el tamaño total */
+}
+
+/* Variables CSS para colores consistentes en toda la aplicación */
+:root {
+    --primary-color: #2d5a27;      /* Verde oscuro principal */
+    --secondary-color: #8fbc8f;    /* Verde claro secundario */
+    --accent-color: #d4a574;       /* Dorado para acentos */
+    --text-color: #333;            /* Gris oscuro para texto */
+    --light-bg: #f8f6f0;           /* Fondo claro */
+    --white: #ffffff;              /* Blanco puro */
+    --error-color: #e74c3c;        /* Rojo para errores */
+    --success-color: #27ae60;      /* Verde para éxito */
+}
+
+/* Configuración global del body */
+body {
+    font-family: 'Georgia', serif;  /* Fuente elegante y legible */
+    line-height: 1.6;               /* Espaciado de línea para legibilidad */
+    color: var(--text-color);
+    background: linear-gradient(135deg, var(--light-bg) 0%, #e8e2d4 100%);
+    min-height: 100vh;
+}
+
+/* ========================================
+   HEADER Y NAVEGACIÓN
+   ======================================== */
+
+/* Barra de navegación fija en la parte superior */
+header {
+    background: rgba(45, 90, 39, 0.95);  /* Fondo semi-transparente */
+    color: var(--white);
+    padding: 1rem 0;
+    position: fixed;                       /* Fijo en la pantalla */
+    width: 100%;
+    top: 0;
+    z-index: 1000;                        /* Por encima de otros elementos */
+    backdrop-filter: blur(10px);          /* Efecto de desenfoque de fondo */
+    transition: all 0.3s ease;           /* Transición suave para cambios */
+}
+
+/* Contenedor de navegación centrado */
+nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+}
+
+/* Estilo del logo con animación */
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    animation: fadeInLeft 1s ease;  /* Animación de entrada desde la izquierda */
+}
+
+/* Lista de enlaces de navegación */
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+/* Estilo de enlaces con efectos hover */
+.nav-links a {
+    color: var(--white);
+    text-decoration: none;
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+.nav-links a:hover {
+    color: var(--accent-color);
+}
+
+/* Línea animada debajo de enlaces al hacer hover */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--accent-color);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* ========================================
+   SECCIÓN HERO (PRINCIPAL)
+   ======================================== */
+
+/* Sección principal con fondo degradado y imagen SVG */
+.hero {
+    background: linear-gradient(rgba(45, 90, 39, 0.7), rgba(45, 90, 39, 0.7)),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23d4a574" width="1200" height="800"/><circle fill="%23f8f6f0" cx="300" cy="200" r="150" opacity="0.3"/><circle fill="%23f8f6f0" cx="900" cy="600" r="200" opacity="0.2"/><path fill="%238fbc8f" d="M0,600 Q300,400 600,600 T1200,600 L1200,800 L0,800 Z" opacity="0.4"/></svg>');
+    background-size: cover;
+    background-position: center;
+    height: 100vh;                    /* Altura completa de la ventana */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Contenido centrado del hero */
+.hero-content {
+    max-width: 600px;
+    padding: 2rem;
+    animation: fadeInUp 1s ease 0.5s both;  /* Animación de entrada desde abajo con retraso */
+}
+
+/* Título principal grande */
+.hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);  /* Sombra para legibilidad */
+}
+
+/* Párrafo descriptivo */
+.hero p {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+
+/* Botón llamada a la acción con efectos avanzados */
+.cta-button {
+    background: var(--accent-color);
+    color: var(--white);
+    padding: 1rem 2.5rem;
+    border: none;
+    border-radius: 50px;              /* Bordes completamente redondeados */
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    position: relative;
+    overflow: hidden;                 /* Para el efecto de brillo */
+}
+
+/* Efectos hover del botón */
+.cta-button:hover {
+    background: #c19660;
+    transform: translateY(-3px);      /* Elevación al hover */
+    box-shadow: 0 10px 25px rgba(212, 165, 116, 0.3);
+}
+
+/* Efecto de brillo que se desliza al hacer hover */
+.cta-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.cta-button:hover::before {
+    left: 100%;
+}
+
+/* ========================================
+   SECCIÓN DE CARACTERÍSTICAS
+   ======================================== */
+
+/* Contenedor de características con fondo blanco */
+.features {
+    padding: 5rem 0;
+    background: var(--white);
+}
+
+/* Contenedor general para centrar contenido */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* Título de sección con línea decorativa */
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+/* Línea decorativa debajo del título */
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: var(--accent-color);
+}
+
+/* Grid responsivo para las tarjetas de características */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+/* Tarjeta individual de característica */
+.feature-card {
+    background: var(--light-bg);
+    padding: 2rem;
+    border-radius: 15px;
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efecto hover en las tarjetas */
+.feature-card:hover {
+    transform: translateY(-10px);           /* Elevación */
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+/* Icono de la característica */
+.feature-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+/* Título de la tarjeta */
+.feature-card h3 {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+/* ========================================
+   SECCIÓN DE CONTACTO Y FORMULARIO
+   ======================================== */
+
+/* Sección de contacto con gradiente */
+.contact {
+    padding: 5rem 0;
+    background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+    color: var(--white);
+}
+
+/* Contenedor del formulario con efecto glassmorphism */
+.form-container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: rgba(255,255,255,0.1);    /* Fondo semi-transparente */
+    padding: 3rem;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);           /* Efecto de desenfoque */
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+/* Grupo de campo de formulario */
+.form-group {
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+/* Etiquetas del formulario */
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+/* Estilos de inputs y textarea */
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 1rem;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 10px;
+    background: rgba(255,255,255,0.1);
+    color: var(--white);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+/* Placeholder semi-transparente */
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: rgba(255,255,255,0.7);
+}
+
+/* Efectos focus en campos del formulario */
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    background: rgba(255,255,255,0.2);
+    transform: scale(1.02);               /* Ligera expansión al enfocar */
+}
+
+/* Mensajes de error */
+.error-message {
+    color: var(--error-color);
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    display: none;
+    animation: shake 0.3s ease;           /* Animación de vibración */
+}
+
+/* Estados de error en campos */
+.form-group.error input,
+.form-group.error textarea {
+    border-color: var(--error-color);
+    animation: shake 0.3s ease;
+}
+
+/* Estados de éxito en campos */
+.form-group.success input,
+.form-group.success textarea {
+    border-color: var(--success-color);
+}
+
+/* Botón de suscripción */
+.subscribe-btn {
+    background: var(--accent-color);
+    color: var(--white);
+    padding: 1rem 3rem;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    margin-top: 1rem;
+}
+
+/* Hover del botón de suscripción */
+.subscribe-btn:hover {
+    background: #c19660;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(212, 165, 116, 0.3);
+}
+
+/* Estado deshabilitado del botón */
+.subscribe-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   MODAL DE ÉXITO
+   ======================================== */
+
+/* Overlay del modal */
+.modal {
+    display: none;                        /* Oculto por defecto */
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);    /* Fondo oscuro semi-transparente */
+    backdrop-filter: blur(5px);
+}
+
+/* Contenido del modal */
+.modal-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    animation: modalSlideIn 0.3s ease;    /* Animación de entrada */
+}
+
+/* Título del modal */
+.modal h2 {
+    color: var(--success-color);
+    margin-bottom: 1rem;
+}
+
+/* Botón para cerrar modal */
+.close-modal {
+    background: var(--primary-color);
+    color: var(--white);
+    border: none;
+    padding: 0.5rem 1.5rem;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: all 0.3s ease;
+}
+
+.close-modal:hover {
+    background: var(--secondary-color);
+}
+
+/* ========================================
+   ANIMACIÓN DE CONFETI
+   ======================================== */
+
+/* Partícula individual de confeti */
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: var(--accent-color);
+    animation: confetti-fall 3s linear infinite;
+}
+
+/* Variaciones de color para confeti */
+.confetti:nth-child(odd) {
+    background: var(--secondary-color);
+    animation-duration: 2.5s;
+}
+
+.confetti:nth-child(3n) {
+    background: var(--primary-color);
+    animation-duration: 3.5s;
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+
+/* Pie de página */
+footer {
+    background: var(--primary-color);
+    color: var(--white);
+    text-align: center;
+    padding: 2rem 0;
+}
+
+/* ========================================
+   ANIMACIONES KEYFRAMES
+   ======================================== */
+
+/* Animación de entrada desde abajo */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animación de entrada desde la izquierda */
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Animación de vibración para errores */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* Animación de entrada del modal */
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/* Animación de caída del confeti */
+@keyframes confetti-fall {
+    0% {
+        transform: translateY(-100vh) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ========================================
+   DISEÑO RESPONSIVE
+   ======================================== */
+
+/* Estilos para pantallas móviles */
+@media (max-width: 768px) {
+    /* Ocultar menú de navegación en móvil */
+    .nav-links {
+        display: none;
+    }
+
+    /* Reducir tamaño del título en móvil */
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    /* Reducir tamaño del párrafo */
+    .hero p {
+        font-size: 1.1rem;
+    }
+
+    /* Ajustar formulario para móvil */
+    .form-container {
+        margin: 0 1rem;
+        padding: 2rem;
+    }
+
+    /* Grid de características en una sola columna */
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+}

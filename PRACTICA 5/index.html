@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App del Clima</title>
+  <!-- Fuente e íconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="card">
+    <h2>App del Clima</h2>
+
+    <!-- Campo de búsqueda -->
+    <input type="text" id="cityInput" placeholder="Buscar ciudad...">
+    <button onclick="searchCity()">🔍</button>
+
+    <!-- Spinner de carga -->
+    <div id="loading" class="spinner"></div>
+
+    <!-- Info clima -->
+    <div id="weatherInfo"></div>
+    <p id="errorMsg" class="error"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

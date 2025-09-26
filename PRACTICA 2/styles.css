@@ -1,0 +1,242 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.juego {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    padding: 40px 30px;
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+}
+
+h1 {
+    color: #2d3748;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.opciones {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.boton-opcion {
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    padding: 20px 15px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 120px;
+    font-weight: bold;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.boton-opcion:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+    background: linear-gradient(135deg, #45a049, #3d8b40);
+}
+
+.boton-opcion:active {
+    transform: translateY(-2px);
+}
+
+.emoji {
+    font-size: 2rem;
+}
+
+.texto {
+    font-size: 1rem;
+}
+
+.resultado {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin: 30px 0;
+    padding: 25px;
+    border-radius: 15px;
+    background-color: #f8f9fa;
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.6;
+    border-left: 5px solid #6c757d;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.mensaje-inicial {
+    color: #6c757d;
+    font-size: 1.3rem;
+}
+
+.contadores {
+    display: flex;
+    justify-content: space-around;
+    margin: 30px 0;
+    padding: 20px;
+    background: linear-gradient(135deg, #e9ecef, #dee2e6);
+    border-radius: 15px;
+    gap: 15px;
+}
+
+.contador-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.contador-numero {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #2d3748;
+}
+
+.contador-label {
+    font-size: 0.9rem;
+    color: #6c757d;
+    font-weight: 600;
+}
+
+.boton-reiniciar {
+    background: linear-gradient(135deg, #6c757d, #5a6268);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 15px;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+}
+
+.boton-reiniciar:hover {
+    background: linear-gradient(135deg, #5a6268, #495056);
+    transform: scale(1.05);
+}
+
+/* Estilos para los resultados */
+.resultado.ganaste {
+    background: linear-gradient(135deg, #d4edda, #c3e6cb);
+    color: #155724;
+    border-left: 5px solid #28a745;
+}
+
+.resultado.perdiste {
+    background: linear-gradient(135deg, #f8d7da, #f1b0b7);
+    color: #721c24;
+    border-left: 5px solid #dc3545;
+}
+
+.resultado.empate {
+    background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+    color: #856404;
+    border-left: 5px solid #ffc107;
+}
+
+.resultado-texto {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.resultado-detalle {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+/* Efectos de animación */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.juego {
+    animation: aparecer 0.6s ease-out;
+}
+
+/* Responsividad */
+@media (max-width: 768px) {
+    .juego {
+        padding: 30px 20px;
+        margin: 10px;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+    
+    .opciones {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .boton-opcion {
+        width: 100%;
+        max-width: 200px;
+        flex-direction: row;
+        justify-content: center;
+    }
+    
+    .contadores {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .contador-numero {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    .boton-opcion {
+        padding: 15px 10px;
+        font-size: 1rem;
+    }
+    
+    .emoji {
+        font-size: 1.5rem;
+    }
+}

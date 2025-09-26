@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Piedra, Papel o Tijera</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="juego">
+        <h1>🎮 Piedra, Papel o Tijera</h1>
+        
+        <div class="opciones">
+            <button id="piedra" class="boton-opcion">
+                <span class="emoji">✊</span>
+                <span class="texto">Piedra</span>
+            </button>
+            <button id="papel" class="boton-opcion">
+                <span class="emoji">✋</span>
+                <span class="texto">Papel</span>
+            </button>
+            <button id="tijera" class="boton-opcion">
+                <span class="emoji">✌️</span>
+                <span class="texto">Tijera</span>
+            </button>
+        </div>
+        
+        <div class="resultado" id="resultado">
+            <div class="mensaje-inicial">¡Elige una opción para comenzar!</div>
+        </div>
+        
+        <div class="contadores">
+            <div class="contador-item">
+                <span class="contador-numero" id="victorias">0</span>
+                <span class="contador-label">Victorias</span>
+            </div>
+            <div class="contador-item">
+                <span class="contador-numero" id="derrotas">0</span>
+                <span class="contador-label">Derrotas</span>
+            </div>
+            <div class="contador-item">
+                <span class="contador-numero" id="empates">0</span>
+                <span class="contador-label">Empates</span>
+            </div>
+        </div>
+        
+        <button id="reiniciar" class="boton-reiniciar">
+            <span class="emoji">🔄</span>
+            Reiniciar Juego
+        </button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

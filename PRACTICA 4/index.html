@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego de Memoria - Cartas Personalizadas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <h1>🎮 Juego de Memoria</h1>
+            <div class="game-stats">
+                <div class="stat">
+                    <strong>Intentos:</strong> <span id="attempts">0</span>
+                </div>
+                <div class="stat">
+                    <strong>Tiempo:</strong> <span id="timer">00:00</span>
+                </div>
+                <div class="stat">
+                    <strong>Pares:</strong> <span id="pairs">0/6</span>
+                </div>
+            </div>
+            <div class="controls">
+                <button class="restart-btn" onclick="restartGame()">🔄 Reiniciar Juego</button>
+            </div>
+        </div>
+
+        <div class="game-board" id="gameBoard">
+            <!-- Las cartas se generarán dinámicamente -->
+        </div>
+    </div>
+
+    <div class="victory-message" id="victoryMessage">
+        <h2>🎉 ¡Felicidades!</h2>
+        <p>¡Has completado el juego!</p>
+        <p><strong>Tiempo:</strong> <span id="finalTime"></span></p>
+        <p><strong>Intentos:</strong> <span id="finalAttempts"></span></p>
+        <div style="margin-top: 20px;">
+            <span class="emoji">🏆</span>
+            <span class="emoji">🎊</span>
+            <span class="emoji">⭐</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
